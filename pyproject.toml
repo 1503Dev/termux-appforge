@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termux-appforge"
+version = "1.1.2"
+description = "Use a DeepSeek agent to build and package apps entirely on Android/Termux, with material context and shared storage."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "1503Dev 开发组" }]
+keywords = ["termux", "android", "deepseek", "agent", "apk", "webview", "material"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Android",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+appforge = "appforge.cli:main"
+
+[tool.setuptools]
+packages = ["appforge"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+appforge = ["templates/demo/*"]
